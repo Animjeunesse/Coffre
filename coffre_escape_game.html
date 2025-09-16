@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffre-fort Escape Game</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #222;
+      font-family: Arial, sans-serif;
+    }
+    .coffre {
+      background: #333;
+      border: 4px solid #555;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      width: 280px;
+    }
+    input[type="password"] {
+      font-size: 1.2em;
+      padding: 8px;
+      margin: 10px 0;
+      text-align: center;
+      letter-spacing: 5px;
+      width: 100%;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-top: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #28a745;
+      color: white;
+    }
+    .indice {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: yellow;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="coffre">
+    <h2>Coffre-fort</h2>
+    <p>Entrez le code pour déverrouiller :</p>
+    <input type="password" id="code" maxlength="10" />
+    <br />
+    <button onclick="verifierCode()">Déverrouiller</button>
+    <div class="indice" id="indice">Indice : 426</div>
+  </div>
+
+  <script>
+    function verifierCode() {
+      const code = document.getElementById("code").value;
+      if (code === "94375") {
+        document.getElementById("indice").style.display = "block";
+      } else {
+        alert("Mauvais code, réessaie !");
+      }
+    }
+  </script>
+</body>
+</html>
